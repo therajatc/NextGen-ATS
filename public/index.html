@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextGen ATS | AI Resume Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- PDF.js for client-side PDF parsing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';</script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>NextGen <span>ATS</span></h1>
+            <p>AI-Powered Resume Scoring & Optimization</p>
+        </header>
+
+        <main>
+            <!-- Upload Section -->
+            <section class="upload-section" id="uploadSection">
+                <div class="job-description-box">
+                    <label for="jobDescription">Target Job Description (Optional but recommended):</label>
+                    <textarea id="jobDescription" placeholder="Paste the job description here to see how well your resume matches..."></textarea>
+                </div>
+
+                <div class="drop-zone" id="dropZone">
+                    <i class="fa-solid fa-cloud-arrow-up drop-icon"></i>
+                    <h3>Drag & Drop your Resume</h3>
+                    <p>Supported formats: PDF</p>
+                    <input type="file" id="fileInput" accept=".pdf" hidden>
+                    <button class="btn-primary" onclick="document.getElementById('fileInput').click()">Browse Files</button>
+                </div>
+            </section>
+
+            <!-- Loading State -->
+            <section class="loading-section hidden" id="loadingSection">
+                <div class="loader"></div>
+                <p id="loadingText">Extracting text from document...</p>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section hidden" id="resultsSection">
+                <div class="score-card">
+                    <div class="score-circle" id="scoreCircle">
+                        <span id="scoreValue">0</span>%
+                    </div>
+                    <div class="verdict" id="verdictText">Processing...</div>
+                </div>
+
+                <div class="feedback-grid">
+                    <div class="feedback-card strengths">
+                        <h3><i class="fa-solid fa-check-circle"></i> Key Strengths</h3>
+                        <ul id="strengthsList"></ul>
+                    </div>
+                    <div class="feedback-card weaknesses">
+                        <h3><i class="fa-solid fa-triangle-exclamation"></i> Missing Keywords</h3>
+                        <ul id="missingList"></ul>
+                    </div>
+                </div>
+
+                <div class="ai-suggestions">
+                    <h3><i class="fa-solid fa-wand-magic-sparkles"></i> AI Suggestions</h3>
+                    <p id="aiSuggestionText"></p>
+                </div>
+                
+                <button class="btn-secondary" onclick="resetApp()">Scan Another Resume</button>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
